@@ -1,9 +1,9 @@
-import LinearTeamKeyHistory
+import Tracker
 
 /-!
 # Agent tool parity for the kernel Linear tracker
 
-The installed Linear program (stored v74, `LinearTeamKeyHistory`) plus the agent
+The tracker (`Curvier.tracker`, in `Tracker.lean`) plus the agent
 operations our old planning tracker gave agents and the first agent upgrade left out:
 
 * `agent_create_team_item` / `agent_create_team_child_item`: a numbered team issue with
@@ -513,7 +513,7 @@ end LinearPreview.AgentParity
 
 namespace LinearPreview
 
-def devV74AgentParity : Memex.KernelApp.App := AgentParity.upgrade devV73TeamKeyHistory
+def devV74AgentParity : Memex.KernelApp.App := AgentParity.upgrade Curvier.tracker
 def mAgentParity : Memex.KernelApp.Migration := {}
 
 end LinearPreview
