@@ -13,6 +13,12 @@ reading. Each app's README says how it is installed with the tools that exist to
 | --- | --- |
 | [Curvier](apps/curvier/) | A Linear-style issue tracker. It is the tracker we plan our own work in. |
 
+## Examples
+
+| Examples | What they are |
+| --- | --- |
+| [Cedar policy sets](examples/cedar/) | Six Cedar policy sets ported to TerraLean apps, each checked against Cedar's own decisions request by request. |
+
 More apps may follow.
 
 ## What a TerraLean app is
