@@ -18,6 +18,7 @@ reading. Each app's README says how it is installed with the tools that exist to
 | Examples | What they are |
 | --- | --- |
 | [Cedar policy sets](examples/cedar/) | Six Cedar policy sets ported to TerraLean apps, each checked against Cedar's own decisions request by request. |
+| [Batsim schedulers](examples/batsim/) | FCFS and EASY backfilling as one TerraLean app, checked against the batsched schedulers in the Batsim simulator call by call, and switched live mid-run. |
 
 More apps may follow.
 
@@ -47,6 +48,6 @@ every app:
 ## Licence
 
 [Apache-2.0](LICENSE), except material derived from other projects: each example under
-[`examples/`](examples/) keeps its upstream licence (Apache-2.0 or MIT), stated in its README and at
+[`examples/`](examples/) keeps its upstream licence (Apache-2.0 or MIT) or, where nothing upstream is copied, says so, stated in its README and at
 the top of each derived file, with the upstream licence texts in
 [`examples/cedar/upstream-licenses/`](examples/cedar/upstream-licenses/).

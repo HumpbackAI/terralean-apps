@@ -1,0 +1,17 @@
+<?xml version='1.0'?>
+<!DOCTYPE platform SYSTEM "https://simgrid.org/simgrid.dtd">
+<platform version="4.1">
+<zone id="AS0" routing="Full">
+    <cluster id="compute" prefix="a" suffix="" radical="0-99"
+        speed="1Gf" bw="125MBps" lat="50us" bb_bw="2.25GBps" bb_lat="500us" />
+    <cluster id="master" prefix="master_host" suffix="" radical="0-0"
+        speed="1Gf" bw="125MBps" lat="50us" bb_bw="2.25GBps" bb_lat="500us">
+        <prop id="role" value="master" />
+    </cluster>
+    <link id="backbone" bandwidth="1.25GBps" latency="500us" />
+    <zoneRoute src="compute" dst="master" gw_src="acompute_router"
+        gw_dst="master_hostmaster_router">
+        <link_ctn id="backbone" />
+    </zoneRoute>
+</zone>
+</platform>
