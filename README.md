@@ -13,6 +13,12 @@ reading. Each app's README says how it is installed with the tools that exist to
 | --- | --- |
 | [Curvier](apps/curvier/) | A Linear-style issue tracker. It is the tracker we plan our own work in. |
 
+## Examples
+
+| Examples | What they are |
+| --- | --- |
+| [Cedar policy sets](examples/cedar/) | Six Cedar policy sets ported to TerraLean apps, each checked against Cedar's own decisions request by request. |
+
 More apps may follow.
 
 ## What a TerraLean app is
@@ -40,4 +46,7 @@ every app:
 
 ## Licence
 
-[Apache-2.0](LICENSE).
+[Apache-2.0](LICENSE), except material derived from other projects: each example under
+[`examples/`](examples/) keeps its upstream licence (Apache-2.0 or MIT), stated in its README and at
+the top of each derived file, with the upstream licence texts in
+[`examples/cedar/upstream-licenses/`](examples/cedar/upstream-licenses/).
