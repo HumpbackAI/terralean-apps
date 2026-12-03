@@ -33,8 +33,9 @@ benchmark that agreed with Cedar on every request we tried and that pass `app_ch
   condition that can never hold (a guard the port writes for one forbid policy). An
   explained app needs an example where each condition holds, so it is not here yet.
 - τ²-Cedar's telecom domain, the Scuffle policies and the Lakekeeper documentation policies
-  were ported too. They are not here yet: telecom has requests Cedar cannot build (a decimal
-  number in the context), and the others are larger and not yet explained.
+  were ported too. They are not here yet: telecom has requests Cedar cannot build (a floating-point
+  number in the context, which the port ignores), and the others are larger and not yet
+  explained. Scuffle's policies are also AGPL-3.0.
 
 ## Licences
 

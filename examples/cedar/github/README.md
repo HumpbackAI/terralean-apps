@@ -1,6 +1,6 @@
 # GitHub repository permissions
 
-The GitHub model from the Cedar team's OOPSLA 2024 benchmarks. Users and teams hold read, triage, write, maintain and admin permissions on repositories, and each permission implies the ones below it.
+The GitHub model from the Cedar team's OOPSLA 2024 benchmarks. Users and teams hold read, triage, write, maintain and admin permissions on repositories, directly or through the organisation that owns the repository, and each permission implies the ones below it.
 
 Source: [cedar-policy/cedar-examples at `9928034`, `oopsla2024-benchmarks/benches/github/cedar`](https://github.com/cedar-policy/cedar-examples/tree/99280344d5500be00940102033053cfdaee29a86/oopsla2024-benchmarks/benches/github/cedar). Licence: Apache License 2.0 (Copyright Cedar Contributors). The upstream licence and NOTICE are in [`../upstream-licenses/cedar-examples/`](../upstream-licenses/cedar-examples/). The upstream files we
 ported from are in [`upstream/`](upstream/), unchanged.
@@ -26,9 +26,11 @@ request by request against Cedar.
 - 5 commands, one for each Cedar action. A command has no effects. Its one check
   holds exactly when Cedar would allow the request, and you ask it with `explain_command`,
   which decides without writing anything;
-- a rationale: 73 named conditions, one for each part of each check, each with a
-  meaning taken from the Cedar policy it comes from and examples where it holds and where
-  it does not.
+- a rationale: 73 named conditions, one for each `and` and `or` in each check, each
+  with examples where it holds and where it does not. A condition that is a whole policy,
+  the request-type test or the whole check says so ("the fourth policy in the Cedar source,
+  a permit, applies", counting policies from one in source order); other conditions are
+  described by their parts where that fits in one sentence, and generically otherwise.
 
 The Cedar source is 48 lines of policy; the Lean file is 557 lines,
 most of it the generated explanation.
@@ -46,13 +48,14 @@ most of it the generated explanation.
 
 ## How it was tested
 
-We ran the Cedar team's own OOPSLA 2024 benchmark harness with the kernel added as a fourth engine beside Cedar and OpenFGA. The harness drew 80 random hierarchies (20 each at 5, 10, 20 and 50 entities per type) and 500 random requests for each, 40,000 requests in all. The kernel and Cedar **agreed on every request** (0 disagreements; Cedar allowed 5,814).
+We ran the Cedar team's own OOPSLA 2024 benchmark harness with the kernel added as a fourth engine beside Cedar and OpenFGA. The harness drew 80 random hierarchies (20 each at 5, 10, 20 and 50 entities per type; the paper used 200 hierarchies at seven sizes) and 500 random requests for each, 40,000 requests in all. The kernel and Cedar **agreed on every request** (0 disagreements; Cedar allowed 5,814).
 
 On one laptop, the kernel's median decision took about 9.4 ms, reading PostgreSQL. Cedar, evaluating in memory inside the caller's process, took microseconds, and OpenFGA's in-memory store took well under a millisecond. These are local numbers, not cloud ones.
 
 The app we measured named the entity fields by position (`a0_p`, `a1_p`, …). This one
-names them after the Cedar attributes and adds the explanation; the generator checks
-that it is otherwise the same program.
+names them after the Cedar attributes and adds the explanation. The generator builds both
+from the same port and checks that they are the same program apart from the field names;
+the port's code did not change between the measured runs and this build.
 
 ## Checking it
 

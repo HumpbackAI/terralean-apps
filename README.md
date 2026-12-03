@@ -46,4 +46,7 @@ every app:
 
 ## Licence
 
-[Apache-2.0](LICENSE).
+[Apache-2.0](LICENSE), except material derived from other projects: each example under
+[`examples/`](examples/) keeps its upstream licence (Apache-2.0 or MIT), stated in its README and at
+the top of each derived file, with the upstream licence texts in
+[`examples/cedar/upstream-licenses/`](examples/cedar/upstream-licenses/).
