@@ -1,6 +1,6 @@
 # TinyTodo task lists
 
-TinyTodo, the Cedar team's sample task-list app, in the form used by their OOPSLA 2024 benchmarks. Users create lists, share them with readers and editors, and edit tasks.
+TinyTodo, the Cedar team's sample task-list app, in the form used by their OOPSLA 2024 benchmarks. Users create lists, share them with readers and editors, and edit tasks. TinyTodo's own comments number its policies from zero ("Policy 0"); the condition meanings here count from one, so "the second policy" is its "Policy 1".
 
 Source: [cedar-policy/cedar-examples at `9928034`, `oopsla2024-benchmarks/benches/tinytodo/cedar`](https://github.com/cedar-policy/cedar-examples/tree/99280344d5500be00940102033053cfdaee29a86/oopsla2024-benchmarks/benches/tinytodo/cedar). Licence: Apache License 2.0 (Copyright Cedar Contributors). The upstream licence and NOTICE are in [`../upstream-licenses/cedar-examples/`](../upstream-licenses/cedar-examples/). The upstream files we
 ported from are in [`upstream/`](upstream/), unchanged.
