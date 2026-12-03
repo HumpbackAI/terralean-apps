@@ -12,7 +12,7 @@ def rationale : Rationale :=
   { purpose := "Which retail customer service tool calls an AI agent may make, from Cedar policies."
     conditions := [
     { id := "authenticate_user_identity_0_c0",
-      meaning := "All of these hold: the principal is an Agent and the resource is an User.",
+      meaning := "All of these hold: the principal is an Agent and the resource is a User.",
       holds := (.all (.expr (.eq (.field "input.principal_type") (.lit (.str "Agent")))) (.expr (.eq (.field "input.resource_type") (.lit (.str "User"))))),
       examples := [{ env := [("input.principal_type", (.str "Agent")), ("input.resource_type", (.str "User"))], holds := true }, { env := [], holds := false }] },
     { id := "cancel_order_2_c1",
