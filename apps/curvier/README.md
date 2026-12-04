@@ -77,10 +77,11 @@ replay them: `Curvier.app` is the end of the chain, installed as a first version
 Follow [Try an app](../../README.md#try-an-app) with:
 
 - every `.lean` file in this folder as the `source_bundle`, entrypoint `Curvier.lean`
-  (32 files, about 1 MB);
+  (32 files and 988 KB, just inside the bundle limits of 32 files and 1 MiB);
 - `app_symbol` `Curvier.app` and `app` `curvier`.
 
-RESULT_PLACEHOLDER
+In a new sandbox, `app_check` took about six minutes and `app_install` about six more.
+`describe` on the installed app then reports the counts above.
 
 To change the app later, write the next version and its migration and send them with
 `app_upgrade`. The installed version keeps serving until the new one is activated, and

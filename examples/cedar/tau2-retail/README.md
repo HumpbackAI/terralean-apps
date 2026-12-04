@@ -48,5 +48,5 @@ the port's code did not change between the measured runs and this build.
 ## Checking it
 
 `app_check` with `compile: true` and `app_symbol: CedarTau2Retail.app` compiles it, proves it well
-formed and explained, and reports it activatable. TerraLean is not open to outside teams
-yet, so for now this folder is for reading.
+formed and explained, and reports it activatable. To install it, follow
+[Try an app](../../../README.md#try-an-app) with this folder's `.lean` file as `source`.
