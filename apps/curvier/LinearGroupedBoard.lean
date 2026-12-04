@@ -1,5 +1,11 @@
 import LinearTrash
 
+/-! Three upgrades that add the workspace board views grouped by workflow state:
+version 5 adds them, version 6 withdraws them until their indexes exist, and
+version 7 serves them again. -/
+
+section
+
 /-! The workspace board's two orderings share a stored grouping field. The
 kernel maintains it whenever an issue changes status, including on import. -/
 
@@ -74,3 +80,49 @@ def groupedBoardV5 : App := GroupedBoard.upgrade trashV4
 def mGroupedBoard : Migration := {}
 
 end LinearPreview
+
+end
+
+section
+
+/-! Restore the previously served board contract while retaining the stored
+grouping field. The two v5 views need readable indexes before they can serve. -/
+
+open Memex.KernelApp
+
+namespace LinearPreview
+
+def groupedBoardRecoveryV6 : App :=
+  { groupedBoardV5 with
+    version := groupedBoardV5.version + 1
+    views := groupedBoardV5.views.filter fun view =>
+      view.name != (GroupedBoard.board false).name &&
+      view.name != (GroupedBoard.board true).name
+    rationale := { groupedBoardV5.rationale with
+      notes := groupedBoardV5.rationale.notes.filter fun note =>
+        note.subject != .view (GroupedBoard.board false).name &&
+        note.subject != .view (GroupedBoard.board true).name } }
+
+def mGroupedBoardRecovery : Migration := {}
+
+end LinearPreview
+
+end
+
+section
+
+/-! Restore the grouped views on a platform that admits both order indexes.
+The recovery version already stores and maintains the board bucket. -/
+
+open Memex.KernelApp
+
+namespace LinearPreview
+
+def groupedBoardIndexedV7 : App :=
+  { groupedBoardV5 with version := groupedBoardRecoveryV6.version + 1 }
+
+def mGroupedBoardIndexed : Migration := {}
+
+end LinearPreview
+
+end

@@ -1,4 +1,4 @@
-import LinearFilingGrant
+import LinearFiling
 
 /-! Reversible issue and project Trash for workspace owners and admins.
 A deleted project keeps its issues, milestones and links. Restoring it reopens the
