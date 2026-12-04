@@ -58,4 +58,5 @@ the port's code did not change between the measured runs and this build.
 
 `app_check` with `compile: true` and `app_symbol: CedarOopslaGdrive.app` compiles it, proves it well
 formed and explained, and reports it activatable. To install it, follow
-[Try an app](../../../README.md#try-an-app) with this folder's `.lean` file as `source`.
+[Try an app](../../../README.md#try-an-app) with this folder's `.lean` file as `source`,
+`app_symbol` `CedarOopslaGdrive.app` and `app` `oopsla_gdrive`.

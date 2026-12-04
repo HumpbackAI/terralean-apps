@@ -1,8 +1,7 @@
 # TerraLean apps
 
 This repository holds Lean apps that we run on TerraLean, our platform for apps
-written as Lean programs. You can read them, and you can install them in a free
-sandbox.
+written as Lean programs. Each one can be installed in a free sandbox.
 
 ## Apps
 
@@ -60,7 +59,8 @@ You need no account. An agent with an MCP client can do all of this.
 3. Call `app_check` with the app's Lean files, its `app_symbol` and `compile: true`.
    A single file goes in `source`; a folder goes in `source_bundle` as
    `{"entrypoint": ..., "files": [{"path": ..., "content": ...}]}`, with paths relative
-   to the folder. Each app's README gives its entrypoint and symbol. A large app
+   to the folder. Each app's README gives its entrypoint, symbol and
+   app name. A large app
    answers `compile.state` `checking` with a `check_id`; call again with the
    `check_id` until it answers.
 4. Call `app_install` with the same source, the app's name as `app`, the same
